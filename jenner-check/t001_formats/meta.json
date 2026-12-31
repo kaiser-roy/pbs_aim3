@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_formats",
+  "source_file": "formats.sas",
+  "source_blob_sha": "553df587bcc341d4577ae9cc4b01b02aac4fb753",
+  "source_commit": "9ae2242b83281d75f0d403582c1136e27ad973d7",
+  "notes": "Library of PROC FORMAT value formats (site, race, encounter type, smoking); run unmodified, no data needed."
+}

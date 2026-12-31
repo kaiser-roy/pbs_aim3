@@ -1,0 +1,354 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          proc format ;
+6            value $site
+7              "C1BCH"     = "Boston Children's"
+8              "C1BID"     = "Beth Israel"
+9              "C1BMC"     = "Boston Medical"
+10             "C1GRD"     = "Grady"
+11             "C1MHS"     = "Morehouse"
+12             "C1PHS"     = "Partners Health"
+13             "C1UTH"     = "UTHealth"
+14             "C1WF"      = "Wake Forest"
+15             "C1WU"      = "Wash U BJC"
+16             "C2DUKE"    = "Duke"
+17             "C2GWN"     = "Greenway"
+18             "C2HSSC"    = "Health Sciences SC"
+19             "C2MEH"     = "Meharry"
+20             "C2UNC"     = "UNC"
+21             "C2VAN"     = "Vanderbilt"
+22             "C2VHAN"    = "VHAN"
+23             "C3CS"      = "Cedars Sinai"
+24             "C3SM"      = "San Mateo Med Ctr"
+25             "C3UCD"     = "UC Davis"
+26             "C3UCI"     = "UC Irvine"
+27             "C3UCLA"    = "UCLA"
+28             "C3UCSD"    = "UCSD"
+29             "C3UCSF"    = "UCSF"
+30             "C3USC"     = "USC-Partner Clinics"
+31             "C3VAV"     = "VA-VINCI"
+32             "C4CMH"     = "Children's Mercy"
+33             "C4MCRF"    = "Marshfield Clinic"
+34             "C4MCW"     = "Med Coll Wisconsin"
+35             "C4REG"     = "Indiana Regenstrief"
+36             "C4UI"      = "University of Iowa"
+37             "C4UK"      = "University of Kansas"
+38             "C4UMA"     = "U of Minnesota AHC"
+39             "C4UMO"     = "U of Missouri HC"
+40             "C4UN"      = "U of Nebraska"
+41             "C4UTHSCSA" = "UT HSC San Antonio"
+42             "C4UTSW"    = "UT SW Med Ctr"
+43             "C4UWM"     = "UW Madison"
+44             "C5DH"      = "Denver Health"
+45             "C5GH"      = "Group Health"
+46             "C5HP"      = "Health Partners"
+47             "C5KPCO"    = "KPCO"
+48             "C5KPHI"    = "KPHI"
+49             "C5KPMA"    = "KPMA"
+50             "C5KPNC"    = "KPNC"
+51             "C5KPNW"    = "KPNW"
+52             "C5KPSC"    = "KPSC"
+53             "C6BAY"     = "Baylor SW North"
+54             "C6OCH"     = "Ochsner"
+55             "C6GNO"     = "PATH/GNOHIE"
+56             "C6PLSU"    = "Pennington/LSU"
+57             "C6TUL"     = "Tulane"
+58             "C7CCHMC"   = "Cincinnati Childrens"
+59             "C7CPED"    = "PEDSnet"
+60             "C8NYC"     = "NYGC"
+61             "C9LC"      = "Lurie Children’s"
+62             "C9AC"      = "Alliance Chicago"
+63             "C9CC"      = "Cook County"
+64             "C9LM"      = "Loyola Medicine"
+65             "C9NS"      = "Northshore"
+66             "C9NW"      = "Northwestern Medical"
+67             "C9RU"      = "Rush"
+68             "C9UC"      = "U of Chicago"
+69             "C9UI"      = "U of Illinois"
+70             "C9VA"      = "Brown and Hines VA"
+71             "C10ADV"    = "ADVANCE"
+72             "C11GS"     = "Geisinger"
+73             "C11JHU"    = "Johns Hopkins"
+74             "C11PSH"    = "Penn State Med Ctr"
+75             "C11TU"     = "Temple University"
+76             "C11UPMC"   = "UPMC"
+77             "C11UPMC2"  = "UPMC Claims"
+78             "C11UU"     = "University of Utah"
+79             "C12AH"     = "Allina Health Sys"
+80             "C12ASU"    = "Arizona State U"
+81             "C12IHC"    = "Intermountain HC"
+82             "C12MC"     = "Mayo Clinic"
+83             "C12MRI"    = "Medica Research Inst"
+84             "C12OCPH"   = "Olmsted Co Pub Hlth"
+85             "C12OSU"    = "Ohio State U"
+86             "C12UMI"    = "U of Michigan"
+87             "C13OF"     = "OneFlorida"
+88             ;
+89             value $cdrn
+90               "C11GS"     = "C11"
+91               "C11PSH"    = "C11"
+92               "C11TU"     = "C11"
+93               "C11UPMC"   = "C11"
+94               "C11UU"     = "C11"
+95               "C13OF"     = "C13"
+96               "C1PHS"     = "C01"
+97               "C1BID"     = "C01"
+98               "C1WF"      = "C01"
+99               "C2GWN"     = "C02"
+100              "C2UNC"     = "C02"
+101              "C2VAN"     = "C02"
+102              "C3UCI"     = "C03"
+103              "C3UCLA"    = "C03"
+104              "C4MCRF"    = "C04"
+105              "C4UI"      = "C04"
+106              "C4UK"      = "C04"
+107              "C4UTHSCSA" = "C04"
+108              "C4UTSW"    = "C04"
+109              "C4UWM"     = "C04"
+110              "C5GH"      = "C05"
+111              "C5HP"      = "C05"
+112              "C5KPCO"    = "C05"
+113              "C5KPMA"    = "C05"
+114              "C5KPNW"    = "C05"
+115              "C5KPSC"    = "C05"
+116              "C6BAY"     = "C06"
+117              "C6OCH"     = "C06"
+118              "C6TUL"     = "C06"
+119              "C7CCHMC"   = "C07"
+120              "C7CPED"    = "C07"
+121              "C8NYC"     = "C08"
+122              "C9LM"      = "C09"
+123              "C9NW"      = "C09"
+124              "C9RU"      = "C09"
+125              "C9UC"      = "C09"
+126              "C9UI"      = "C09"
+127              "KPCO"      = "C05"
+128            ;
+129            value $s
+130              "C11GS"     = "C11 - Geisinger"
+131              "C11PSH"    = "C11 - Penn State Hershey Medical Center"
+132              "C11TU"     = "C11 - Temple University"
+133              "C11UPMC"   = "C11 - University of Pittsburgh Medical Center"
+134              "C11UU"     = "C11 - University of Utah"
+135              "C11JHU"    = "C11 - Johns Hopkins University"
+136              "C13OF"     = "C13 - OneFlorida"
+137              "C1BID"     = "C01 - Beth Israel Deaconess Medical Center"
+138              "C1BMC"     = "C01 - Boston Health Net"
+139              "C1PHS"     = "C01 - Partners Health"
+140              "C1WF"      = "C01 - Wake Forest Baptist Hospital"
+141              "C2GWN"     = "C02 - Greenway"
+142              "C2UNC"     = "C02 - University of North Carolina"
+143              "C2VAN"     = "C02 - Vanderbilt University Medical Center"
+144              "C3UCI"     = "C03 - University of California Irvine"
+145              "C3UCLA"    = "C03 - University of California Los Angeles"
+146              "C3UCSD"    = "C03 - UC San Diego"
+147              "C4MCRF"    = "C04 - Marshfield Clinic"
+148              "C4MCW"     = "C04 - Medical College of Wisconsin DataMart"
+149              "C4UI"      = "C04 - University of Iowa Healthcare"
+150              "C4UK"      = "C04 - University of Kansas Medical Center"
+151              "C4UN"      = "C04 - University of Nebraska Medical Center DataMart"
+152              "C4UTHSCSA" = "C04 - UT HSC San Antonio"
+153              "C4UTSW"    = "C04 - UT SW Med Ctr"
+154              "C4UWM"     = "C04 - University of Wisconsin Madison"
+155              "C5GH"      = "C05 - Group Health Research Institute"
+156              "C5HP"      = "C05 - Health Partners Research Foundation"
+157              "C5KPCO"    = "C05 - Kaiser Permanente Colorado"
+158              "C5KPMA"    = "C05 - Kaiser Permanente Mid-Atlantic"
+159              "C5KPNW"    = "C05 - Kaiser Permanente Northwest"
+160              "C5KPSC"    = "C05 - Kaiser Permanente Southern California"
+161              "C6BAY"     = "C06 - Baylor Scott White North"
+162              "C6OCH"     = "C06 - Ochsner Health System"
+163              "C6TUL"     = "C06 - Tulane"
+164              "C7CCHMC"   = "C07 - Cincinnati Childrens Hospital"
+165              "C7CPED"    = "C07 - PEDSnet Network"
+166              "C8NYC"     = "C08 - NYGC"
+167              "C9LM"      = "C09 - Loyola Medicine"
+168              "C9NW"      = "C09 - Northwestern Medical"
+169              "C9RU"      = "C09 - Rush"
+170              "C9UC"      = "C09 - University of Chicago Medical Center"
+171              "C9UI"      = "C09 - University of Illinois HHS"
+172              "KPCO"      = "C05 - Kaiser Permanente Colorado"
+173            ;
+174            value $dm
+175              "C11GS"     = "Geisinger"
+176              "C11PSH"    = "Penn State Hershey Medical Center"
+177              "C11TU"     = "Temple University"
+178              "C11UPMC"   = "University of Pittsburgh Medical Center"
+179              "C11UU"     = "University of Utah"
+180              "C13OF"     = " "
+181              "C1PHS"     = "Partners Health"
+182              "C1BID"     = "Beth Israel Deaconess Medical Center"
+183              "C1WF"      = "Wake Forest Baptist Hospital"
+184              "C2GWN"     = "Greenway"
+185              "C2UNC"     = "University of North Carolina"
+186              "C2VAN"     = "Vanderbilt University Medical Center"
+187              "C3UCI"     = "University of California Irvine"
+188              "C3UCLA"    = "University of California Los Angeles"
+189              "C4MCRF"    = "Marshfield Clinic"
+190              "C4UI"      = "University of Iowa Healthcare"
+191              "C4UK"      = "University of Kansas Medical Center"
+192              "C4UTHSCSA" = "UT HSC San Antonio"
+193              "C4UTSW"    = "UT SW Med Ctr"
+194              "C4UWM"     = "University of Wisconsin Madison"
+195              "C5GH"      = "Group Health Research Institute"
+196              "C5HP"      = "Health Partners Research Foundation"
+197              "C5KPCO"    = "Kaiser Permanente Colorado"
+198              "C5KPMA"    = "Kaiser Permanente Mid-Atlantic"
+199              "C5KPNW"    = "Kaiser Permanente Northwest"
+200              "C5KPSC"    = "Kaiser Permanente Southern California"
+201              "C6BAY"     = "Baylor Scott White North"
+202              "C6OCH"     = "Ochsner Health System"
+203              "C6TUL"     = "Tulane"
+204              "C7CCHMC"   = "Cincinnati Childrens Hospital"
+205              "C7CPED"    = "PEDSnet Network"
+206              "C8NYC"     = " "
+207              "C9LM"      = "Loyola Medicine"
+208              "C9NW"      = "Northwestern Medical"
+209              "C9RU"      = "Rush"
+210              "C9UC"      = "University of Chicago Medical Center"
+211              "C9UI"      = "University of Illinois HHS"
+212              "KPCO"      = "Kaiser Permanente Colorado"
+213            ;
+214
+215          value $pxt
+216            'RYGB' = "Roux en Y"
+217            'SG' = "Sleeve Gastrectomy"
+218            'AGB' = "Adjustable Gastric Band"
+219          ;
+220          value $et
+221            'AV' = 'Ambulatory Visit'
+222            'ED' = 'Emergency Dept'
+223            'EI' = 'Emergency Dept -> Inpatient '
+224            'IP' = 'Inpatient'
+225            'IS' = 'Non-Acute Institutional Stay'
+226            'OA' = 'Other Ambulatory Visit'
+227            'NI' = 'No information'
+228            'UN' = 'Unknown'
+229            'OT' = 'Other'
+230          ;
+231
+232          value $etrank
+233            'IP' = '1'
+234            'AV' = '2'
+235            other = '3'
+236          ;
+237          * Original PCORI definition ;
+238          value $orace
+239            '01' = 'Native'
+240            '02' = 'Asian'
+241            '03' = 'Black'
+242            '04' = 'Pac Islander'
+243            '05' = 'White'
+244            '06' = 'Multiple'
+245            '07' = 'Refuse'
+246            'NI' = 'No information'
+247            'UN' = 'Unknown'
+248            'OT' = 'Other'
+249          ;
+250          value $race
+251            '01' = 'Native'
+252            '02' = 'Asian'
+253            '03' = 'Black'
+254            '04' = 'Pac Islander'
+255            '05' = 'White'
+256            '06' = 'Multiple'
+257            'OT' = 'Other'
+258            '07'
+259            , 'NI'
+260            , 'UN' = 'Refuse/No info/Unknown'
+261          ;
+262
+263          /*
+264            '05' = 0 White
+265            '02' = 1 Asian
+266            '03' = 2 Black or African American
+267            '04' = 3 Native Hawaiian or Other Pacific Islander
+268            '06' = 4 Multiple race
+269            'OT' = 5 Other
+270            '07' = 6 Refuse to answer OR NI No information OR UN Unknown
+271          */
+272
+273          value $peddx
+274            '2370'            = 'oth_misc'
+275            '75659'           = 'oth_misc'
+276            '2598'            = 'oth_misc'
+277            '75989'           = 'oth_misc'
+278            '75981'           = 'prader_willi'
+279            '7322'            = 'epiphysis'
+280            '29980'           = 'oth_misc'
+281            '2599'            = 'oth_misc'
+282            '7580'            = 'downs'
+283            '7585'            = 'oth_misc'
+284            '29981'           = 'oth_misc'
+285            '89392001'        = 'prader_willi'
+286            '58833000'        = 'oth_misc'
+287            '42183005'        = 'oth_misc'
+288            '56090007'        = 'oth_misc'
+289            '5619004'         = 'bardet_biedl'
+290            '700150001'       = 'oth_misc'
+291            '702949005'       = 'oth_misc'
+292            '189179009'       = 'oth_misc'
+293            '63702009'        = 'oth_misc'
+294            '23560001'        = 'aspergers'
+295            '708037001'       = 'aspergers'
+296            '41040004'        = 'oth_misc'
+297            '125501000119105' = 'oth_misc'
+298            '709469005'       = 'downs'
+299            '205615000'       = 'oth_misc'
+300            '26460006'        = 'epiphysis'
+301            '203374004'       = 'epiphysis'
+302            '203375003'       = 'epiphysis'
+303            '203376002'       = 'epiphysis'
+304          ;
+305
+306          value $smo
+307            '01' = "Current every day smoker"
+308            '02' = "Current some day smoker"
+309            '03' = "Former smoker"
+310            '04' = "Never smoker"
+311            '05' = "Smoker, current status unknown"
+312            '06' = "Unknown if ever smoked"
+313            '07' = "Heavy tobacco smoker"
+314            '08' = "Light tobacco smoker"
+315            'NI' = "No information"
+316            'UN' = "Unknown"
+317            'OT' = "Other"
+318          ;
+319          value $smofilt
+320            '01' = "smoker"   /* "Current every day smoker" */
+321            '02' = "smoker"   /* "Current some day smoker" */
+322            '03' = "former"   /* "Former smoker" */
+323            '04' = "never"    /* "Never smoker" */
+324            '05' = "smoker"   /* "Smoker, current status unknown" */
+325            '06' = "unknown"  /* "Unknown if ever smoked" */
+326            '07' = "smoker"   /* "Heavy tobacco smoker" */
+327            '08' = "smoker"   /* "Light tobacco smoker" */
+328            'NI' = "unknown"  /* "No information" */
+329            'UN' = "unknown"  /* "Unknown" */
+330            'OT' = "unknown"  /* "Other" */
+331          ;
+332        quit ;
+333
+334
+335
+336
+NOTE: Format $SITE has been output.
+NOTE: Format $CDRN has been output.
+NOTE: Format $S has been output.
+NOTE: Format $DM has been output.
+NOTE: Format $PXT has been output.
+NOTE: Format $ET has been output.
+NOTE: Format $ETRANK has been output.
+NOTE: Format $ORACE has been output.
+NOTE: Format $RACE has been output.
+NOTE: Format $PEDDX has been output.
+NOTE: Format $SMO has been output.
+NOTE: Format $SMOFILT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

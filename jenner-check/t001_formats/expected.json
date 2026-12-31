@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T10:02:00.267560Z",
+  "_captured_run_id": "r_21d3b9f11d2d479cb43cdd616e05cb12",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: Format $SITE has been output.",
+    "NOTE: Format $CDRN has been output.",
+    "NOTE: Format $S has been output."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
