@@ -1,0 +1,169 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*********************************************
+5          * Roy Pardee
+6          * Group Health Research Institute
+7          * (206) 287-2078
+8          * pardee.r@ghc.org
+9          *
+10         * C:\Documents and Settings\pardre1\Desktop\stack_datasets.sas
+11         *
+12         * Examples code for collating results.
+13         *********************************************/
+14
+15         %macro stack_datasets(inlib =, nom = , outlib = ) ;
+16           ** All input datasets live in inlib.
+17           ** All input dataset names begin with <<site abbreviation>>_ and end with the text passed in the nom parameter. ;
+18           ** This guy creates a big old UNION query against them all and then executes it to create a dataset named <<nom>> in the outlib library. ;
+19
+20           %local i rgx ;
+21           %let rgx = (.*)_&nom.\s*$ ;
+22
+23           proc sql ;
+24             ** create table s.drop_me as    select *    from dictionary.tables    ;
+25
+26             ** Do we have any dsets w/0 vars?  These will cause barfage. ;
+27             create table __novars as
+28             select memname label = "THESE DATASETS HAVE 0 VARIABLES AND CANNOT BE USED!!!", memlabel
+29             from dictionary.tables
+30             where libname = "%upcase(&inlib)" AND
+31                   nvar = 0 AND
+32                   prxmatch("/&rgx./i", memname) > 0
+33             ;
+34
+35             %if &sqlobs > 0 %then %do ;
+36               %do i = 1 %to 5 ;
+37                 %put WARNING: There are %trim(&sqlobs) datasets in &inlib that have 0 variables.  See the output for a list. ;
+38               %end ;
+39               select * from __novars ;
+40             %end ;
+41
+42             drop table __novars ;
+43
+44             reset noprint feedback ;
+45
+46             select memname as dset
+47                  , 'select *, "' || prxchange("s/&rgx./$1/i", -1, memname) || '" as site from ' || "&inlib.." || memname as sequel
+48                  ,                  prxchange("s/&rgx./$1/i", -1, memname) as site
+49             into   :dset1-:dset100
+50                  , :union_stmt separated by ' UNION ALL CORRESPONDING '
+51                  , :sitelist separated by ', '
+52             from dictionary.tables
+53             where libname = "%upcase(&inlib)" AND
+54                   nvar > 0 AND
+55                   prxmatch("/&rgx./i", memname) > 0
+56             ;
+57
+58             %if &sqlobs = 0 %then %do ;
+59               %do i = 1 %to 5 ;
+60                 %put ERROR: No datasets whose names end with "%trim(&nom)" found in input location %sysfunc(pathname(&inlib)) !!! ;
+61               %end ;
+62               reset print ;
+63               select libname, memname, '%' || "%upcase(&nom)" as match_expression, memlabel
+64               from dictionary.tables
+65               ;
+66
+67             %end ;
+68             %else %do ;
+69               create table &outlib..&nom as
+70               &union_stmt
+71               ;
+72             %end ;
+73           quit ;
+74
+75           * SQL UNION does well w/var lengths--takes max one, which is great. ;
+76           * Its less great w/formats though--those dont get maxed out. ;
+77           * Removing them so they dont print truncated & cause confusion. ;
+78           proc datasets nolist library = &outlib ;
+79             modify &nom ;
+80             attrib _character_ format= ;
+81           run ;
+82
+83         %mend stack_datasets ;
+84
+85
+86         /* caller: three site submissions named <<site>>_demog, stacked into one dataset */
+87         libname inlib "." ;
+NOTE: Libref INLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_6ec96f1a0d7246b3b28096cefc508059
+88         libname outlib "." ;
+NOTE: Libref OUTLIB refers to the same physical library as INLIB.
+NOTE: Libref OUTLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_6ec96f1a0d7246b3b28096cefc508059
+89
+90         data inlib.c1bch_demog ;
+91           input patid $ birth_year sex $ ;
+92         datalines ;
+95         ;
+96         run ;
+
+NOTE: The data set INLIB.C1BCH_DEMOG has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97         data inlib.c2duke_demog ;
+98           input patid $ birth_year sex $ ;
+99         datalines ;
+103        ;
+104        run ;
+
+NOTE: The data set INLIB.C2DUKE_DEMOG has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105        data inlib.c5gh_demog ;
+106          input patid $ birth_year sex $ ;
+107        datalines ;
+109        ;
+110        run ;
+
+NOTE: The data set INLIB.C5GH_DEMOG has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        %stack_datasets(inlib = inlib, nom = demog, outlib = outlib) ;
+NOTE: Table WORK.__NOVARS created, with 0 rows and 2 columns.
+NOTE: Table WORK.__NOVARS has been dropped.
+NOTE: Statement transforms to:
+
+        select TABLES.memname as dset, (((('select *, "'||PRXCHANGE('s/(.*)_demog\s*$/$1/i', -1, TABLES.memname))||'" as site from ')||'inlib.')||TABLES.memname) as sequel, PRXCHANGE('s/(.*)_demog\s*$/$1/i', -1, TABLES.memname) as site into :dset1 - :dset100, :union_stmt separated by ' UNION ALL CORRESPONDING ' trimmed, :sitelist separated by ', ' trimmed
+          from DICTIONARY.TABLES
+         where (((TABLES.libname='INLIB') and (TABLES.nvar>0)) and (PRXMATCH('/(.*)_demog\s*$/i', TABLES.memname)>0));
+NOTE: Table OUTLIB.DEMOG created, with 6 rows and 4 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+NOTE: MODIFY was successful for OUTLIB.DEMOG.DATA.
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        proc freq data = outlib.demog ;
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115          tables site * sex / missing ;
+116        run ;
+NOTE: There were 6 observations read from the data set OUTLIB.DEMOG.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

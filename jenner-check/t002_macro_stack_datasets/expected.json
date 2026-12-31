@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T10:02:00.271405Z",
+  "_captured_run_id": "r_6ec96f1a0d7246b3b28096cefc508059",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table OUTLIB.DEMOG created, with 6 rows and 4 columns.",
+    "NOTE: MODIFY was successful for OUTLIB.DEMOG.DATA.",
+    "NOTE: There were 6 observations read from the data set OUTLIB.DEMOG."
+  ],
+  "log_does_not_contain": [
+    "[JENNER-ERROR",
+    "ERROR: Table",
+    "ERROR: Variable"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

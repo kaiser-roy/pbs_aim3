@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_stack_datasets",
+  "source_file": "utilities/stack_datasets.sas",
+  "source_blob_sha": "622a59f7662f0182f57a7e7c747024f1b3f5d8d9",
+  "source_commit": "9ae2242b83281d75f0d403582c1136e27ad973d7",
+  "notes": "%stack_datasets macro from the repo, unmodified, followed by a caller that builds three small mock site demog datasets (inline datalines) and a PROC FREQ on the stacked result."
+}
